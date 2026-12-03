@@ -1,0 +1,22 @@
+# Binaries
+*.obj
+*.pdb
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Runtime & user data (sensitive)
+sonora_debug.log
+data/
+downloads/
+*.tmp
+
+# Personal & internal notes (local only)
+CLAUDE.md
+HANDOVER.md
+PROJECT_STATE.md
+README_CONTEXT.md
+docs/
+obsidian-vault-template/

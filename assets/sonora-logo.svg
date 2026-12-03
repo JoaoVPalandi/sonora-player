@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sonora">
+  <defs>
+    <linearGradient id="sonoraGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2B35E"/>
+      <stop offset="100%" stop-color="#D47E2A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#16181E" stroke="rgba(229,154,60,0.35)" stroke-width="2"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="rgba(229,154,60,0.18)" stroke-width="1.5"/>
+  <path d="M21 37c0-7.5 5-13.5 11-13.5s11 6 11 13.5" fill="none" stroke="url(#sonoraGold)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 37c0-4 2.7-7.2 6-7.2s6 3.2 6 7.2" fill="none" stroke="url(#sonoraGold)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="39" r="3.5" fill="url(#sonoraGold)"/>
+</svg>

@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Sonora Player — Animações, Transições e Micro-interações
+   Dono exclusivo: @design
+   Respeita @media (prefers-reduced-motion: reduce)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Splash Screen de Abertura (<= 1.5s, pulável com clique ou Esc)
+   ========================================================================== */
+@keyframes sonoraSplashLogoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sonoraSplashTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sonoraEqBar {
+  0%, 100% {
+    transform: scaleY(0.38);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.sonora-splash-mark {
+  animation: sonoraSplashLogoIn 340ms var(--ease-out) both;
+}
+
+.sonora-splash-title {
+  animation: sonoraSplashTextIn 340ms var(--ease-out) 90ms both;
+}
+
+.sonora-splash-sub {
+  animation: sonoraSplashTextIn 340ms var(--ease-out) 150ms both;
+}
+
+.sonora-splash-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 18px;
+}
+
+.sonora-splash-eq span {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--sonora-accent);
+  transform-origin: bottom;
+  animation: sonoraEqBar 720ms var(--ease-in-out) infinite;
+}
+
+.sonora-splash-eq span:nth-child(2) { animation-delay: 140ms; }
+.sonora-splash-eq span:nth-child(3) { animation-delay: 280ms; }
+.sonora-splash-eq span:nth-child(4) { animation-delay: 420ms; }
+
+.sonora-splash.is-hiding {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+/* ==========================================================================
+   2. Transições Suaves Entre Views
+   ========================================================================== */
+@keyframes sonoraViewEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-container.active {
+  animation: sonoraViewEnter 230ms var(--ease-out) both;
+}
+
+/* ==========================================================================
+   3. Entrada Escalonada (Staggered Reveal) dos Cards
+   ========================================================================== */
+@keyframes sonoraCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-grid > .music-card,
+.card-grid > .artist-card,
+.genre-grid > .genre-card {
+  animation: sonoraCardReveal 280ms var(--ease-out) both;
+}
+
+.card-grid > :nth-child(1),  .genre-grid > :nth-child(1)  { animation-delay: 0ms; }
+.card-grid > :nth-child(2),  .genre-grid > :nth-child(2)  { animation-delay: 28ms; }
+.card-grid > :nth-child(3),  .genre-grid > :nth-child(3)  { animation-delay: 56ms; }
+.card-grid > :nth-child(4),  .genre-grid > :nth-child(4)  { animation-delay: 84ms; }
+.card-grid > :nth-child(5),  .genre-grid > :nth-child(5)  { animation-delay: 112ms; }
+.card-grid > :nth-child(6),  .genre-grid > :nth-child(6)  { animation-delay: 140ms; }
+.card-grid > :nth-child(7),  .genre-grid > :nth-child(7)  { animation-delay: 168ms; }
+.card-grid > :nth-child(8),  .genre-grid > :nth-child(8)  { animation-delay: 196ms; }
+.card-grid > :nth-child(9),  .genre-grid > :nth-child(9)  { animation-delay: 224ms; }
+.card-grid > :nth-child(10), .genre-grid > :nth-child(10) { animation-delay: 252ms; }
+.card-grid > :nth-child(11), .genre-grid > :nth-child(11) { animation-delay: 280ms; }
+.card-grid > :nth-child(n+12), .genre-grid > :nth-child(n+12) { animation-delay: 300ms; }
+
+/* ==========================================================================
+   4. Modais, Menus, Mini-Player e Tela Cheia (Fade + Scale Suaves)
+   ========================================================================== */
+@keyframes sonoraBackdropIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes sonoraModalScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-overlay.open {
+  animation: sonoraBackdropIn 180ms var(--ease-out) both;
+}
+
+.modal-overlay.open .modal-card {
+  animation: sonoraModalScaleIn 220ms var(--ease-out) both;
+}
+
+@keyframes sonoraPopoverIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.user-menu-dropdown.open {
+  animation: sonoraPopoverIn 150ms var(--ease-out) both;
+}
+
+@keyframes sonoraMiniSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#miniPlayer.visible {
+  animation: sonoraMiniSlideIn 220ms var(--ease-out) both;
+}
+
+/* Paleta de comandos acionada por teclado: entrada quase instantânea */
+#commandPaletteOverlay.open {
+  animation: sonoraBackdropIn 90ms ease-out both;
+}
+
+#shortcutsHelpOverlay.open {
+  animation: sonoraBackdropIn 140ms var(--ease-out) both;
+}
+
+#shortcutsHelpOverlay.open .shortcuts-card {
+  animation: sonoraModalScaleIn 180ms var(--ease-out) both;
+}
+
+#fullscreenNowPlaying.open {
+  animation: sonoraBackdropIn 220ms var(--ease-out) both;
+}
+
+/* ==========================================================================
+   5. Micro-interações: Curtir, Play/Pause e Toasts
+   ========================================================================== */
+@keyframes sonoraLikeBurst {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.28); }
+  70%  { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+.btn-act.liked svg,
+#nowPlayingHeart.liked svg,
+#sidebarLikeBtn.liked svg {
+  animation: sonoraLikeBurst 300ms var(--ease-out);
+}
+
+@keyframes sonoraPlayRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(229, 154, 60, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(229, 154, 60, 0);
+  }
+}
+
+.btn-play-main.is-playing,
+.mini-play-btn.is-playing {
+  background: var(--sonora-accent);
+  animation: sonoraPlayRing 2.2s ease-in-out infinite;
+}
+
+@keyframes sonoraToastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast {
+  animation: sonoraToastIn 200ms var(--ease-out) both;
+}
+
+.empty-state {
+  animation: sonoraViewEnter 220ms var(--ease-out) both;
+}
+
+/* ==========================================================================
+   6. Skeleton Loaders (Charts, Busca e Prateleiras)
+   ========================================================================== */
+@keyframes sonoraSkeletonShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--sonora-radius-xs);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  animation: sonoraSkeletonShimmer 1.35s linear infinite;
+}
+
+.skeleton-card {
+  background: var(--sonora-bg-surface);
+  border: 1px solid var(--sonora-border);
+  border-radius: var(--sonora-radius-md);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--sonora-radius-sm);
+}
+
+.skeleton-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+}
+
+.skeleton-line {
+  height: 12px;
+  width: 82%;
+}
+
+.skeleton-line.short {
+  height: 10px;
+  width: 54%;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.skeleton-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--sonora-radius-xs);
+  flex-shrink: 0;
+}
+
+.skeleton-row-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* ==========================================================================
+   7. Acessibilidade: Respeito Estrito a prefers-reduced-motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .engine-pulse,
+  .sonora-splash-eq span,
+  .btn-play-main.is-playing,
+  .mini-play-btn.is-playing,
+  .skeleton::after {
+    animation: none !important;
+  }
+
+  .music-card:hover,
+  .artist-card:hover,
+  .genre-card:hover {
+    transform: none !important;
+  }
+
+  .sonora-splash {
+    transition: none !important;
+  }
+}

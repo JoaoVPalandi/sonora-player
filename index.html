@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="origin-when-cross-origin">
+  <!-- Content Security Policy Defensivo -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' http://127.0.0.1:*;
+    script-src 'self' https://www.youtube.com https://s.ytimg.com https://*.ytimg.com;
+    script-src-attr 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    font-src 'self' data: https:;
+    img-src 'self' http://127.0.0.1:* data: blob: https:;
+    media-src 'self' http://127.0.0.1:* blob: data: https:;
+    connect-src 'self' http://127.0.0.1:* https:;
+    frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+  ">
+  <title>Sonora — Music Streaming</title>
+  <link rel="icon" href="assets/sonora-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="sonoraSplash" class="sonora-splash" role="dialog" aria-label="Carregando Sonora">
+    <div class="sonora-splash-mark"><img src="assets/sonora-logo.svg" alt="Sonora" width="68" height="68"></div>
+    <div class="sonora-splash-title">Sonora</div>
+    <div class="sonora-splash-sub">Estúdio Acústico Pessoal</div>
+    <div class="sonora-splash-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <span class="sonora-splash-skip">Clique ou pressione Esc para pular</span>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="assets/sonora-logo.svg" alt="Sonora" width="24" height="24">
+        </div>
+        <span class="brand-title">Sonora</span>
+        <span class="brand-badge">Studio</span>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-item active" id="navHome" role="button" tabindex="0" onclick="switchNav('home')">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="nav-label">Início</span>
+        </div>
+        <div class="nav-item" id="navSearch" role="button" tabindex="0" onclick="switchNav('search')">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <span class="nav-label">Buscar</span>
+        </div>
+        <div class="nav-item" id="navCircular" role="button" tabindex="0" onclick="switchNav('circular')">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/></svg>
+          <span class="nav-label">Player Circular</span>
+        </div>
+        <div class="nav-item" id="navArtists" role="button" tabindex="0" onclick="switchNav('artists')">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span class="nav-label">Artistas & Playlists</span>
+        </div>
+        <div class="nav-item" id="navLibrary" role="button" tabindex="0" onclick="switchNav('library')">
+          <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+          <span class="nav-label">Sua Biblioteca</span>
+        </div>
+        <div class="nav-item" id="navLyrics" role="button" tabindex="0" onclick="switchNav('lyrics')">
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+          <span class="nav-label">Letras (Karaokê)</span>
+        </div>
+        <div class="nav-item" id="navDJ" role="button" tabindex="0" onclick="switchNav('dj')">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          <span class="nav-label">Sonora DJ (Agente IA)</span>
+        </div>
+        <div class="nav-item" id="navQueue" role="button" tabindex="0" onclick="switchNav('queue')">
+          <svg viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z"/></svg>
+          <span class="nav-label">Fila & Histórico</span>
+        </div>
+        <div class="nav-item" id="navProfile" role="button" tabindex="0" onclick="switchNav('profile')">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <span class="nav-label">Perfil & SonoraDB</span>
+        </div>
+        <div class="nav-item" id="navRetrospective" role="button" tabindex="0" onclick="switchNav('retrospective')">
+          <svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+          <span class="nav-label">Sua Retrospectiva</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="library-header">
+        <span class="library-header-title">Playlists</span>
+        <div style="display:flex; gap:4px; align-items:center;">
+          <button class="btn-icon-sm" id="sidebarDensityToggle" title="Alternar densidade da biblioteca" onclick="toggleSidebarDensity()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+          </button>
+          <button class="btn-icon-sm" title="Criar Playlist" onclick="openCreatePlaylistModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-playlists" id="sidebarPlaylists"></div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="O que você quer ouvir hoje? (músicas, artistas, álbuns...)" autocomplete="off">
+            <button id="searchClear" class="search-clear" onclick="clearSearch()">×</button>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button class="btn-engine-badge" id="engineStatusBadge" title="Alternar entre Motor HD (Ondas Reais Beat-Sync) e Faixa Completa (YouTube Multi-ID)" onclick="togglePreferredEngineMode()" style="cursor:pointer;">
+            <div class="engine-pulse"></div>
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+            <span id="engineModeLabel">Faixa Completa (YouTube)</span>
+          </button>
+
+          <button class="btn btn-secondary offline-pill" id="offlineStatusBadge" style="font-size: 11px; padding: 6px 10px;" onclick="toggleOfflineFilter()" title="Filtrar faixas disponíveis offline">
+            <span>Offline</span>
+          </button>
+
+          <button class="btn btn-secondary" id="btnCommandPalette" style="font-size: 11px; padding: 6px 10px;" onclick="openCommandPalette()" title="Paleta de Comandos (Ctrl+K)">
+            <span>Ctrl+K</span>
+          </button>
+
+          <button class="btn btn-secondary" id="btnShortcutsHelp" style="font-size: 11px; padding: 6px 10px;" onclick="toggleShortcutsOverlay()" title="Atalhos de Teclado (?)">
+            <span>?</span>
+          </button>
+
+          <button class="btn btn-secondary" style="font-size: 11px; padding: 6px 12px;" onclick="togglePictureInPicture()" title="Abrir Player Flutuante em Segundo Plano (PiP - Tecla I)">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg>
+            <span>PiP 2º Plano</span>
+          </button>
+
+          <label class="btn btn-secondary" role="button" tabindex="0" style="font-size: 11px; padding: 6px 12px; cursor: pointer;">
+            <span>+ Músicas PC</span>
+            <input type="file" id="localFileInput" accept="audio/*" multiple onchange="handleFileSelect(event)" style="display: none;">
+          </label>
+
+          <button class="btn btn-primary" id="topAuthBtn" style="font-size: 12px; padding: 6px 14px;" onclick="openAuthModal('login')">
+            <span>Entrar / Trocar</span>
+          </button>
+
+          <!-- User Chip & Dropdown -->
+          <div class="user-chip" id="userChipBtn" role="button" tabindex="0" onclick="toggleUserMenu()">
+            <img class="user-avatar" id="topAvatarImg" src="assets/avatar-default.svg" alt="Avatar">
+            <span class="user-name" id="topUserName">Convidado</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+
+            <div class="user-menu-dropdown" id="userMenuDropdown">
+              <div class="menu-item" role="button" tabindex="0" onclick="switchNav('profile'); event.stopPropagation();">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                Perfil & Banco SonoraDB
+              </div>
+              <div class="menu-item" id="menuEditProfileBtn" role="button" tabindex="0" onclick="openEditProfileModal(); event.stopPropagation();">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                Editar Perfil
+              </div>
+              <div class="menu-item" id="menuLoginBtn" role="button" tabindex="0" onclick="openAuthModal('login'); event.stopPropagation();">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 17l5-5-5-5v10z"/></svg>
+                Trocar / Entrar Conta
+              </div>
+              <div class="menu-item" id="menuRegisterBtn" role="button" tabindex="0" onclick="openAuthModal('register'); event.stopPropagation();">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                Criar Nova Conta
+              </div>
+              <div class="menu-item" id="menuLogoutBtn" role="button" tabindex="0" onclick="logoutUser(); event.stopPropagation();" style="display:none;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                Sair da Conta
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View 1: Início (Home) -->
+      <section class="view-container active" id="viewHome">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <h1 id="greetingTitle">Boa tarde, João</h1>
+            <p>Streaming de alta precisão com Capas Originais HD, Player Circular com Ondas de Batida 360°, Picture-in-Picture em 2º Plano, Artistas Verificados, Agente de IA e Download Offline.</p>
+            <div class="hero-badges">
+              <span class="hero-pill"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Capas Originais HD</span>
+              <span class="hero-pill"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Player Circular 360°</span>
+              <span class="hero-pill"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> PiP Segundo Plano</span>
+              <span class="hero-pill"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> SonoraDB + Download Offline</span>
+              <span class="hero-pill"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Áudio 8D & Slowed+Reverb</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="switchNav('circular')">
+              <svg class="ico ico-md ico-fill" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Abrir Player Circular
+            </button>
+            <button class="btn btn-secondary" onclick="activateSmartShuffleMix()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></svg>
+              Smart Shuffle IA
+            </button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Artistas Verificados em Destaque</h2>
+            <p class="section-subtitle">Clique em qualquer artista para abrir a página oficial, rádio e top músicas</p>
+          </div>
+          <button class="btn btn-secondary" style="font-size:12px;" onclick="switchNav('artists')">Ver Todos (18)</button>
+        </div>
+        <div class="card-grid" id="homeFeaturedArtistsGrid"></div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Playlists Oficiais ("This Is...")</h2>
+            <p class="section-subtitle">Coleções oficiais dos maiores artistas já prontas para ouvir</p>
+          </div>
+          <button class="btn btn-secondary" style="font-size:12px;" onclick="switchNav('artists')">Ver Todas</button>
+        </div>
+        <div class="card-grid" id="homeOfficialPlaylistsGrid"></div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Descobertas da IA Para Você</h2>
+            <p class="section-subtitle">Recomendações contínuas baseadas no seu DNA Musical</p>
+          </div>
+          <button class="btn btn-secondary" style="font-size:12px;" onclick="SonoraAIAgent.recommendNextTracks(true)">Atualizar</button>
+        </div>
+        <div class="card-grid" id="homeAiDiscoveryGrid"></div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Em Alta no Sonora (Top Charts HD)</h2>
+            <p class="section-subtitle">Capas 100% originais de fábrica, streams diretos sem bloqueio e download offline</p>
+          </div>
+          <button class="btn btn-secondary" style="font-size:12px;" onclick="loadLiveTopCharts(true)">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Atualizar Charts
+          </button>
+        </div>
+
+        <div id="homeTracksContainer"></div>
+      </section>
+
+      <!-- View 2: Buscar (Search) -->
+      <section class="view-container" id="viewSearch">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="searchHeaderTitle">Explorar Catálogo</h2>
+            <p class="section-subtitle" id="searchHeaderSubtitle">Pesquise músicas, artistas ou filtre por categorias</p>
+          </div>
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-chip active" role="button" tabindex="0" onclick="setSearchFilter('all', this)">Tudo</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setSearchFilter('songs', this)">Músicas</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setSearchFilter('artists', this)">Artistas</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setSearchFilter('albums', this)">Álbuns</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setSearchFilter('audius', this)">Audius Free</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setSearchFilter('local', this)">Músicas do PC / Offline</span>
+        </div>
+
+        <!-- Grade de Gêneros -->
+        <div class="genre-grid" id="genreGrid">
+          <div class="genre-card genre-card--rock" role="button" tabindex="0" onclick="quickSearch('Rock Classics')">
+            Rock Clássico
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div class="genre-card genre-card--pop" role="button" tabindex="0" onclick="quickSearch('Pop Global Hits')">
+            Pop Global
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z"/></svg>
+          </div>
+          <div class="genre-card genre-card--eletronica" role="button" tabindex="0" onclick="quickSearch('Electronic Dance')">
+            Eletrônica
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+          </div>
+          <div class="genre-card genre-card--hiphop" role="button" tabindex="0" onclick="quickSearch('Hip Hop Hits')">
+            Hip Hop & Rap
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div class="genre-card genre-card--lofi" role="button" tabindex="0" onclick="quickSearch('Lo-fi Beats Study')">
+            Lo-Fi & Foco
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="genre-card genre-card--mpb" role="button" tabindex="0" onclick="quickSearch('MPB Classicos')">
+            MPB & Brasil
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div class="genre-card genre-card--sertanejo" role="button" tabindex="0" onclick="quickSearch('Sertanejo')">
+            Sertanejo
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </div>
+          <div class="genre-card genre-card--funk" role="button" tabindex="0" onclick="quickSearch('Funk Brasil')">
+            Funk Hits
+            <svg class="genre-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+        </div>
+
+        <div id="searchResultsContainer"></div>
+      </section>
+
+      <!-- View 3: Sua Biblioteca -->
+      <section class="view-container" id="viewLibrary">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Sua Biblioteca</h2>
+            <p class="section-subtitle">Playlists, músicas curtidas, downloads offline e arquivos locais em um só lugar</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCreatePlaylistModal()">+ Criar Playlist</button>
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-chip active" role="button" tabindex="0" onclick="setLibraryTab('all', this)">Tudo</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setLibraryTab('playlists', this)">Playlists</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setLibraryTab('liked', this)">Músicas Curtidas</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setLibraryTab('downloaded', this)"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg> Baixadas (Offline)</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setLibraryTab('local', this)">Músicas do PC</span>
+        </div>
+
+        <div class="card-grid" id="libraryCardsGrid"></div>
+        <div id="libraryDownloadedTracksContainer"></div>
+      </section>
+
+      <!-- View 4: Letras Sincronizadas (Karaokê) -->
+      <section class="view-container" id="viewLyrics">
+        <div class="lyrics-view-wrapper">
+          <div class="lyrics-track-header">
+            <img class="lyrics-track-cover" id="lyricsCover" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Capa" onerror="handleCoverError(this)">
+            <div>
+              <h2 id="lyricsTrackTitle" style="font-size: 24px; font-weight: 800; color: #fff;">Nenhuma música tocando</h2>
+              <p id="lyricsTrackArtist" style="font-size: 14px; color: var(--sp-subtext); margin-top: 4px;">Selecione uma faixa para acompanhar a letra em tempo real</p>
+            </div>
+          </div>
+          <div class="lyrics-container" id="lyricsContent">
+            <div class="status-msg">Carregando letras sincronizadas...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: Sonora DJ (Agente de IA) -->
+      <section class="view-container" id="viewDJ">
+        <div class="dj-container">
+          <div class="dj-header">
+            <div class="dj-avatar">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </div>
+            <div style="flex:1;">
+              <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 6px;">Sonora AI Agent — Motor de Recomendação Neural</h2>
+              <p style="color: var(--sp-subtext); line-height: 1.5;">O Agente de IA do Sonora aprende em tempo real suas afinidades por artista, taxa de conclusão, curtidas e BPM para alimentar o Smart Shuffle e as Rádios Dinâmicas.</p>
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="activateSmartShuffleMix()">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></svg>
+                  Ativar Smart Shuffle IA Agora
+                </button>
+                <button class="btn btn-secondary" onclick="startCurrentTrackRadio()">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+                  Criar Rádio da Música Atual
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel do Agente de IA em Tempo Real -->
+          <div class="ai-dashboard-grid">
+            <div class="ai-panel-card">
+              <div class="np-sidebar-card-title">
+                <span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 6c4 0 4 12 8 12s4-12 8-12M4 18c4 0 4-12 8-12s4 12 8 12"/></svg> DNA Musical do Ouvinte (Top Afinidades)</span>
+                <span id="aiDnaScoreBadge" style="color:var(--sp-green);">Ativo</span>
+              </div>
+              <div id="aiDnaBarsContainer" style="margin-top:10px;"></div>
+            </div>
+            <div class="ai-panel-card">
+              <div class="np-sidebar-card-title">
+                <span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 6c4 0 4 12 8 12s4-12 8-12M4 18c4 0 4-12 8-12s4 12 8 12"/></svg> Log de Decisões do Agente de IA</span>
+                <button class="btn-icon-sm" onclick="SonoraAIAgent.recommendNextTracks(true)" title="Pedir nova recomendação ao Agente">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                </button>
+              </div>
+              <div class="ai-log-list" id="aiDecisionLogContainer"></div>
+            </div>
+          </div>
+
+          <div class="dj-prompt-box">
+            <h3 style="font-size: 14px; font-weight: 700; color: var(--sp-text);">O que você quer sentir agora?</h3>
+            <p style="font-size: 12px; color: var(--sp-subtext); margin-top: 2px;">Escolha um tema ou peça ao Agente de IA uma sequência personalizada:</p>
+
+            <div class="vibe-pills">
+              <span class="vibe-pill" role="button" tabindex="0" onclick="applyDjVibe('synthwave cyberpunk programar')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Foco & Código (Synthwave)</span>
+              <span class="vibe-pill" role="button" tabindex="0" onclick="applyDjVibe('workout gym phonk beast mode')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></svg> Treino Intenso (Phonk / Trap)</span>
+              <span class="vibe-pill" role="button" tabindex="0" onclick="applyDjVibe('lofi chill hip hop rain')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Relax & Lo-Fi Beats</span>
+              <span class="vibe-pill" role="button" tabindex="0" onclick="applyDjVibe('pop dance upbeat global party')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></svg> Festa & Animação</span>
+              <span class="vibe-pill" role="button" tabindex="0" onclick="applyDjVibe('rock anos 80 e 90 classicos')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Rock Nostálgico</span>
+              <span class="vibe-pill" role="button" tabindex="0" onclick="applyDjVibe('mpb voz violao suave')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> MPB & Acústico</span>
+            </div>
+
+            <div class="dj-input-row">
+              <input type="text" id="djInput" class="dj-input" placeholder="Ex: Músicas épicas para codar sem parar...">
+              <button class="btn btn-primary" onclick="generateDjMix()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>
+                Gerar Mix IA
+              </button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-title">Mixes Diários Personalizados pelo Agente</h3>
+          </div>
+          <div class="card-grid" id="dailyMixGrid"></div>
+          <div id="djMixResultsContainer"></div>
+        </div>
+      </section>
+
+      <!-- View 6: Fila & Histórico -->
+      <section class="view-container" id="viewQueue">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Fila & Histórico</h2>
+            <p class="section-subtitle">Gerencie suas próximas faixas, ative o Smart Shuffle ou exporte o histórico</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="activateSmartShuffleMix()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></svg>
+              Injetar Recomendações IA
+            </button>
+            <button class="btn btn-secondary" id="btnSortQueueByBpm" onclick="sortQueueByBpm()" title="Ordenar próximas faixas da fila por transição suave de BPM">Mix suave por BPM</button>
+            <button class="btn btn-secondary" onclick="clearQueue()">Limpar Fila</button>
+          </div>
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-chip active" role="button" tabindex="0" onclick="setQueueTab('queue', this)">Fila de Reprodução</span>
+          <span class="filter-chip" role="button" tabindex="0" onclick="setQueueTab('history', this)">Histórico Recente</span>
+        </div>
+
+        <div id="queueContentContainer"></div>
+      </section>
+
+      <!-- View 7: Perfil do Usuário & Banco de Dados SonoraDB -->
+      <section class="view-container" id="viewProfile">
+        <div class="profile-hero">
+          <img class="profile-big-avatar" id="profileBigAvatar" src="assets/avatar-default.svg" alt="Foto Perfil">
+          <div class="profile-meta">
+            <h5>Perfil de Ouvinte & Banco de Dados</h5>
+            <h1 class="profile-name-big" id="profileNameBig">Convidado</h1>
+            <p id="profileEmailBig" style="font-size:12px; color:var(--sp-subtext); margin-top:2px;"></p>
+            <p class="profile-bio" id="profileBioBig">Entre ou crie sua conta para sincronizar playlists, curtidas e histórico.</p>
+            <div class="profile-stats-row">
+              <span><strong id="statLikedTotal">0</strong> curtidas</span>
+              <span>•</span>
+              <span><strong id="statPlaylistsTotal">0</strong> playlists</span>
+              <span>•</span>
+              <span><strong id="statPlayedTotal">0</strong> reproduções</span>
+              <span>•</span>
+              <span><strong id="statDownloadedTotal">0</strong> baixadas offline</span>
+              <span>•</span>
+              <span class="brand-badge" style="margin: 0;">Plano PRO</span>
+            </div>
+            <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="profileAuthBtn" onclick="openAuthModal('login')">Entrar / Criar Conta</button>
+              <button class="btn btn-secondary" id="profileEditBtn" onclick="openEditProfileModal()">Editar Perfil</button>
+              <button class="btn btn-secondary" id="profilePasswordBtn" onclick="openChangePasswordModal()">Alterar Senha</button>
+              <button class="btn btn-secondary" onclick="SonoraDB.syncToBackend(true)">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+                Sincronizar SonoraDB
+              </button>
+              <button class="btn btn-secondary" id="profileLogoutBtn" onclick="logoutUser()">Sair da Conta</button>
+              <button class="btn btn-secondary" id="profileDeleteBtn" onclick="openDeleteAccountModal()" style="color:#ff6b6b; border-color:rgba(255,107,107,0.35);">Excluir Conta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-dashboard-grid" style="margin-bottom:24px;">
+          <div class="ai-panel-card">
+            <div class="np-sidebar-card-title">
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg> Status do Banco de Dados (SonoraDB Local + Disco)</span>
+              <span style="color:var(--sp-green);" id="dbSyncStatusBadge">Sincronizado</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; font-size:12px;">
+              <div style="background:#161616; padding:10px; border-radius:6px;">Usuários Registrados: <strong id="dbStatUsers" style="color:var(--sp-green);">1</strong></div>
+              <div style="background:#161616; padding:10px; border-radius:6px;">Músicas Catalogadas: <strong id="dbStatTracks" style="color:var(--sp-green);">0</strong></div>
+              <div style="background:#161616; padding:10px; border-radius:6px;">Playlists Salvas: <strong id="dbStatPlaylists" style="color:var(--sp-green);">0</strong></div>
+              <div style="background:#161616; padding:10px; border-radius:6px;">Arquivos Offline: <strong id="dbStatDownloads" style="color:var(--sp-green);">0</strong></div>
+            </div>
+          </div>
+          <div class="ai-panel-card">
+            <div class="np-sidebar-card-title">
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg> Músicas Baixadas no Computador (Modo Offline)</span>
+              <button class="btn-icon-sm" onclick="switchNav('library')" title="Ver na Biblioteca"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></button>
+            </div>
+            <p style="font-size:12px; color:var(--sp-subtext); margin-top:8px;">Músicas baixadas ficam salvas na pasta <code>downloads/</code> do Sonora e tocam instantaneamente mesmo sem internet.</p>
+            <div style="margin-top:12px;">
+              <button class="btn btn-primary" style="font-size:12px;" onclick="downloadCurrentTrack()">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+                Baixar Música Atual
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3 class="section-title">Suas Músicas Mais Curtidas</h3>
+        </div>
+        <div id="profileLikedTracksContainer"></div>
+      </section>
+
+      <!-- View 8: Detalhes de Playlist -->
+      <section class="view-container" id="viewPlaylistDetail">
+        <div class="profile-hero playlist-hero-banner" id="playlistHeroBanner">
+          <div class="profile-big-avatar playlist-cover-large" id="plDetailCover"><svg class="ico ico-xl" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="profile-meta">
+            <h5 id="plDetailVisibility">PLAYLIST PÚBLICA</h5>
+            <h1 class="profile-name-big" id="plDetailTitle">Nome da Playlist</h1>
+            <p class="profile-bio" id="plDetailDesc">Descrição da playlist...</p>
+            <div class="profile-stats-row">
+              <span id="plDetailStats">0 faixas</span>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 10px;">
+              <button class="btn btn-primary" onclick="playCurrentPlaylist()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>
+                Reproduzir
+              </button>
+              <button class="btn btn-secondary" id="btnDeletePlaylist" onclick="deleteCurrentPlaylist()">Excluir</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="playlistTracksContainer"></div>
+        <div id="playlistEnhancerContainer"></div>
+      </section>
+
+      <!-- View 9: NOVO PLAYER CIRCULAR (CAPA GIRANDO + ONDAS DAS BATIDAS EM VOLTA) -->
+      <section class="view-container" id="viewCircular">
+        <div class="circular-player-stage">
+          <div class="circular-stage-canvas-wrap">
+            <canvas id="mainCircularCanvas" width="520" height="520"></canvas>
+            <div class="vinyl-spin-wrapper size-lg" id="mainVinylWrapper">
+              <img id="mainCircularCover" class="vinyl-spin-img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Capa Circular" onerror="handleCoverError(this)">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-center-hole"></div>
+            </div>
+          </div>
+
+          <div class="circular-track-meta">
+            <div class="circular-track-title" id="circularTrackTitle">Selecione uma música</div>
+            <div class="circular-track-artist" id="circularTrackArtist" role="button" tabindex="0" onclick="openCurrentTrackArtist()">Sonora Player</div>
+            <div class="circular-lyric-live" id="circularLiveLyric">Ondas Acústicas 360° sincronizadas com a batida</div>
+          </div>
+
+          <div class="circular-controls-bar">
+            <button class="filter-chip active" id="visModeBtn0" onclick="setVisualizerMode(0)"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg> Ondas Neon 360°</button>
+            <button class="filter-chip" id="visModeBtn1" onclick="setVisualizerMode(1)"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg> Barras Radiais</button>
+            <button class="filter-chip" id="visModeBtn2" onclick="setVisualizerMode(2)"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg> Pulso Bass Shockwave</button>
+            <button class="filter-chip" onclick="togglePictureInPicture()"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg> Janela Flutuante (PiP 2º Plano)</button>
+            <button class="filter-chip" onclick="downloadCurrentTrack()"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg> Baixar Música</button>
+          </div>
+
+          <div class="circular-controls-bar" style="margin-top:10px;">
+            <button class="fx-btn active" id="circFxNormal" onclick="applyStudioFx('normal')">Normal (1.0x)</button>
+            <button class="fx-btn" id="circFxSlowed" onclick="applyStudioFx('slowed')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Slowed + Reverb (0.86x)</button>
+            <button class="fx-btn" id="circFxNightcore" onclick="applyStudioFx('nightcore')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Nightcore (1.20x)</button>
+            <button class="fx-btn" id="circFx8d" onclick="toggle8DAudio()"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg> Áudio Espacial 8D (360°)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 10: ARTISTAS VERIFICADOS & PLAYLISTS OFICIAIS -->
+      <section class="view-container" id="viewArtists">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Artistas Verificados no Sonora</h2>
+            <p class="section-subtitle">18 grandes artistas mundiais e brasileiros com discografia, rádio e playlists oficiais</p>
+          </div>
+        </div>
+        <div class="card-grid" id="allVerifiedArtistsGrid"></div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Playlists Oficiais ("This Is...")</h2>
+            <p class="section-subtitle">Selecionadas automaticamente com capas originais e faixas completas</p>
+          </div>
+        </div>
+        <div class="card-grid" id="allOfficialPlaylistsGrid"></div>
+      </section>
+
+      <!-- View 11: PÁGINA OFICIAL DO ARTISTA VERIFICADO -->
+      <section class="view-container" id="viewArtistDetail">
+        <div class="artist-hero" id="artistDetailHero">
+          <img class="artist-hero-avatar" id="artistDetailAvatar" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Artista">
+          <div class="profile-meta" style="z-index:2;">
+            <div class="verified-pill">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span>ARTISTA VERIFICADO</span>
+            </div>
+            <h1 class="profile-name-big" id="artistDetailName">The Weeknd</h1>
+            <p class="profile-bio" id="artistDetailBio">Biografia oficial do artista.</p>
+            <div class="profile-stats-row">
+              <span id="artistDetailListeners"><strong>85.4M</strong> ouvintes mensais</span>
+              <span>•</span>
+              <span id="artistDetailGenre">Pop / R&B</span>
+            </div>
+            <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="playArtistTopTracks()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>
+                Reproduzir Top Faixas
+              </button>
+              <button class="btn btn-secondary" onclick="playArtistRadio()"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg> Rádio do Artista</button>
+              <button class="btn btn-secondary" onclick="openArtistThisIsPlaylist()"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg> Playlist This Is</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3 class="section-title">Populares de <span id="artistDetailPopularName">Artista</span></h3>
+        </div>
+        <div id="artistDetailTracksContainer"></div>
+      </section>
+
+      <!-- View 12: SUA RETROSPECTIVA -->
+      <section class="view-container" id="viewRetrospective"></section>
+    </main>
+
+    <!-- Painel Lateral Direito "Tocando Agora" -->
+    <aside class="np-right-sidebar" id="npRightSidebar">
+      <div class="np-sidebar-header">
+        <span id="sidebarContextTitle">Tocando Agora</span>
+        <div style="display:flex; gap:4px;">
+          <button class="btn-icon-sm" title="Abrir em Tela Cheia Circular" onclick="switchNav('circular')"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+          <button class="btn-icon-sm" title="Picture-in-Picture (2º Plano)" onclick="togglePictureInPicture()"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg></button>
+          <button class="btn-icon-sm" title="Recolher Painel" onclick="toggleRightSidebar()">×</button>
+        </div>
+      </div>
+
+      <!-- Mini Visualizador Circular com Capa Girando e Ondas das Batidas -->
+      <div class="np-sidebar-visualizer-box" role="button" tabindex="0" onclick="switchNav('circular')" title="Clique para expandir o Player Circular">
+        <canvas class="np-sidebar-canvas" id="sidebarCircularCanvas" width="268" height="230"></canvas>
+        <div class="vinyl-spin-wrapper size-sm" id="sidebarVinylWrapper">
+          <img id="sidebarCircularCover" class="vinyl-spin-img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Capa" onerror="handleCoverError(this)">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-center-hole"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="overflow:hidden;">
+          <div id="sidebarTrackTitle" style="font-size:15px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Nenhuma faixa</div>
+          <div id="sidebarTrackArtist" class="clickable-artist" role="button" tabindex="0" onclick="openCurrentTrackArtist()" style="font-size:12px; color:var(--sp-subtext); margin-top:2px; cursor:pointer;">Sonora Player</div>
+        </div>
+        <div style="display:flex; gap:4px; flex-shrink:0;">
+          <button class="btn-act" onclick="downloadCurrentTrack()" title="Baixar Música (Offline)"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button>
+          <button class="btn-act" id="sidebarLikeBtn" onclick="toggleLikeCurrent()" title="Curtir"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Sonora Studio FX (8D / Slowed+Reverb / Nightcore / Sleep Timer) -->
+      <div class="np-sidebar-card">
+        <div class="np-sidebar-card-title">
+          <span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg> Sonora Studio FX</span>
+          <span id="activeFxBadge" style="color:var(--sp-green);">1.0x Normal</span>
+        </div>
+        <div class="fx-grid">
+          <button class="fx-btn active" id="sideFxNormal" onclick="applyStudioFx('normal')">Normal 1.0x</button>
+          <button class="fx-btn" id="sideFxSlowed" onclick="applyStudioFx('slowed')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Slowed+Reverb</button>
+          <button class="fx-btn" id="sideFxNightcore" onclick="applyStudioFx('nightcore')"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Nightcore 1.2x</button>
+          <button class="fx-btn" id="sideFx8d" onclick="toggle8DAudio()"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg> Áudio 8D 360°</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px; font-size:11px; color:var(--sp-subtext);">
+          <span><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg> Sleep Timer:</span>
+          <select id="sleepTimerSelect" onchange="setSleepTimer(this.value)" style="background:#141414; color:#fff; border:1px solid var(--sp-border); border-radius:4px; padding:3px 6px; font-size:11px;">
+            <option value="0">Desativado</option>
+            <option value="15">15 minutos</option>
+            <option value="30">30 minutos</option>
+            <option value="45">45 minutos</option>
+            <option value="end">Fim da faixa</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px; font-size:11px; color:var(--sp-subtext);">
+          <span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg> Crossfade:</span>
+          <select id="crossfadeSelect" onchange="setCrossfade(this.value)" style="background:#141414; color:#fff; border:1px solid var(--sp-border); border-radius:4px; padding:3px 6px; font-size:11px;">
+            <option value="0">Desativado</option>
+            <option value="2">2 segundos</option>
+            <option value="4">4 segundos</option>
+            <option value="6">6 segundos</option>
+            <option value="8">8 segundos</option>
+            <option value="10">10 segundos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sobre o Artista Card -->
+      <div class="np-sidebar-card" id="sidebarArtistCard" role="button" tabindex="0" style="cursor:pointer;" onclick="openCurrentTrackArtist()">
+        <div class="np-sidebar-card-title">
+          <span>Sobre o Artista</span>
+          <span class="verified-pill"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Verificado</span>
+        </div>
+        <img id="sidebarArtistPhoto" class="artist-about-banner" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Artista" onerror="handleCoverError(this)">
+        <div style="font-size:14px; font-weight:800; color:#fff;" id="sidebarArtistName">Artista</div>
+        <div style="font-size:11px; color:var(--sp-green); font-weight:700;" id="sidebarArtistListeners">Ouvintes mensais</div>
+        <p style="font-size:11px; color:var(--sp-subtext); line-height:1.4;" id="sidebarArtistBio">Clique para abrir a página completa do artista, ouvir a rádio e ver os maiores sucessos.</p>
+      </div>
+
+      <!-- Card Letra ao Vivo -->
+      <div class="np-sidebar-card" id="sidebarLiveLyricsCard">
+        <div class="np-sidebar-card-title">
+          <span>Letra ao vivo</span>
+          <button class="btn-icon-sm" type="button" title="Expandir Tocando Agora (F)" onclick="toggleFullscreenNowPlaying()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+        </div>
+        <div id="sidebarLiveLyricsBody" style="font-size:12px; color:var(--sp-subtext); line-height:1.5;">Nenhuma letra carregada</div>
+      </div>
+
+      <!-- A Seguir na Fila -->
+      <div class="np-sidebar-card">
+        <div class="np-sidebar-card-title">
+          <span>A Seguir na Fila</span>
+          <span role="button" tabindex="0" style="color:var(--sonora-accent, #e59a3c); cursor:pointer;" onclick="switchNav('queue')">Ver Fila</span>
+        </div>
+        <div id="sidebarNextQueueItem" style="font-size:12px; color:var(--sp-subtext);">Selecione uma música</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mini-Player Flutuante -->
+  <div id="miniPlayer">
+    <div class="mini-cover-wrap">
+      <img id="miniCover" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Capa" referrerpolicy="no-referrer" onerror="handleCoverError(this)">
+      <button class="mini-close-btn" onclick="toggleMiniPlayer()" title="Fechar mini-player">×</button>
+    </div>
+    <div class="mini-body">
+      <div class="mini-title" id="miniTitle">Nenhuma faixa</div>
+      <div class="mini-artist" id="miniArtist">—</div>
+      <div class="mini-controls">
+        <button class="mini-btn" onclick="playPrevious()" title="Anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="mini-play-btn" id="miniPlayBtn" onclick="togglePlay()" title="Play/Pause">
+          <svg id="miniPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="mini-btn" onclick="playNext()" title="Próxima">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+      <div class="mini-progress">
+        <div class="mini-progress-fill" id="miniProgressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Player Bar -->
+  <footer class="bottom-player">
+    <div class="player-left" id="playerLeftSlot">
+      <div class="np-cover-slot" id="npCoverSlot">
+        <img id="nowPlayingCover" class="np-cover" referrerpolicy="no-referrer" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="Capa" onerror="handleCoverError(this)">
+      </div>
+      <button class="btn-icon-sm np-cover-expand-btn" id="npCoverExpandBtn" type="button" title="Alternar painel Tocando Agora" aria-label="Alternar painel Tocando Agora" onclick="toggleRightSidebar()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="np-info">
+        <span id="nowPlayingTitle" class="np-title">Nenhuma faixa selecionada</span>
+        <span id="nowPlayingArtist" class="np-artist">Sonora Player</span>
+        <div class="np-meta-badges">
+          <span id="nowPlayingSource" class="np-source-badge">
+            <span class="engine-pulse"></span>
+            Pronto para reproduzir
+          </span>
+          <span id="npQualityBadge" class="np-quality-badge" data-source="idle">Pronto</span>
+        </div>
+      </div>
+      <button class="btn-act" id="nowPlayingHeart" title="Curtir" onclick="toggleLikeCurrent()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </button>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls-row">
+        <button class="control-btn" id="shuffleBtn" title="Ordem Aleatória (S)" onclick="toggleShuffle()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+        </button>
+        <button class="control-btn" title="Anterior (P)" onclick="playPrevious()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="btn-play-main" id="playPauseBtn" title="Reproduzir / Pausar (Espaço)" onclick="togglePlay()">
+          <svg id="playPauseIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="control-btn" title="Próxima (N)" onclick="playNext()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button class="control-btn" id="repeatBtn" title="Repetir (R)" onclick="toggleRepeat()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+        </button>
+      </div>
+
+      <div class="playback-bar">
+        <span class="time-label current" id="currTimeLabel">0:00</span>
+        <input type="range" class="slider-track" id="seekSlider" min="0" max="100" value="0">
+        <span class="time-label" id="totalTimeLabel">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="control-btn" id="engineModeBtn" title="Alternar Motor: Stream HD (Ondas Reais) / YouTube Completa" onclick="toggleEngineMode()" style="font-size:11px; font-weight:700; padding:4px 8px; border:1px solid var(--sp-border); border-radius:999px;">HD</button>
+      <button class="control-btn" title="Player Circular (Capa Girando + Ondas)" onclick="switchNav('circular')"><svg class="ico ico-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+      <button class="control-btn" id="pipToggleBtn" title="Picture-in-Picture (Rodar em 2º Plano - Tecla I)" onclick="togglePictureInPicture()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z"/></svg>
+      </button>
+      <button class="control-btn" title="Baixar Música (Offline)" onclick="downloadCurrentTrack()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+      </button>
+      <button class="control-btn" title="Mini-Player Flutuante" onclick="toggleMiniPlayer()" id="miniPlayerToggleBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 7H9c-1.1 0-2 .9-2 2v10H5V9c0-2.21 1.79-4 4-4h10v2zm0 4H7v8h12v-8zm-6-2h4v2h-4V9z"/></svg>
+      </button>
+      <button class="control-btn" id="lyricsBottomBtn" title="Letras Sincronizadas" onclick="switchNav('lyrics')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+      </button>
+      <button class="control-btn" title="Equalizador Gráfico" onclick="openEqualizerModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20h4V4h-4v16zm-6 0h4v-8H4v8zM16 9v11h4V9h-4z"/></svg>
+      </button>
+      <button class="control-btn" id="rightSidebarToggleBtn" title="Painel Tocando Agora" onclick="toggleRightSidebar()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z"/></svg>
+      </button>
+      <button class="control-btn" id="btnFullscreenNowPlaying" title="Tocando Agora em Tela Cheia (F)" onclick="toggleFullscreenNowPlaying()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+      <button class="control-btn" title="Salvar no Obsidian (O)" id="obsidianBtn" onclick="sonoraObsidianAction()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z"/></svg>
+      </button>
+      <button class="control-btn" id="muteBtn" title="Mudo (M)" onclick="toggleMute()">
+        <svg id="volumeIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+      <input type="range" class="vol-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </footer>
+
+  <audio id="audioEngine" crossorigin="anonymous" preload="auto"></audio>
+  <canvas id="pipCanvas" width="480" height="480" style="display:none;"></canvas>
+  <video id="pipVideo" muted playsinline style="display:none;"></video>
+  <div id="ytContainer"><div id="ytPlayer"></div></div>
+
+  <!-- Modal: Equalizador Gráfico de 5 Bandas -->
+  <div class="modal-overlay" id="modalEqualizer">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalEqualizer')">×</button>
+      <h3 class="modal-title">Equalizador de Áudio (5 Bandas)</h3>
+      <p style="color: var(--sp-subtext); font-size: 12px; margin-bottom: 8px;">Ajuste o timbre acústico das suas músicas em tempo real:</p>
+      
+      <div class="eq-sliders-row">
+        <div class="eq-col">
+          <input type="range" class="eq-slider" id="eqBand0" min="-12" max="12" step="1" value="0" orient="vertical" oninput="updateEqBand(0, this.value)">
+          <span class="eq-gain-label" id="eqLabel0">0 dB</span>
+          <span class="eq-freq-label">60 Hz</span>
+        </div>
+        <div class="eq-col">
+          <input type="range" class="eq-slider" id="eqBand1" min="-12" max="12" step="1" value="0" orient="vertical" oninput="updateEqBand(1, this.value)">
+          <span class="eq-gain-label" id="eqLabel1">0 dB</span>
+          <span class="eq-freq-label">250 Hz</span>
+        </div>
+        <div class="eq-col">
+          <input type="range" class="eq-slider" id="eqBand2" min="-12" max="12" step="1" value="0" orient="vertical" oninput="updateEqBand(2, this.value)">
+          <span class="eq-gain-label" id="eqLabel2">0 dB</span>
+          <span class="eq-freq-label">1 kHz</span>
+        </div>
+        <div class="eq-col">
+          <input type="range" class="eq-slider" id="eqBand3" min="-12" max="12" step="1" value="0" orient="vertical" oninput="updateEqBand(3, this.value)">
+          <span class="eq-gain-label" id="eqLabel3">0 dB</span>
+          <span class="eq-freq-label">4 kHz</span>
+        </div>
+        <div class="eq-col">
+          <input type="range" class="eq-slider" id="eqBand4" min="-12" max="12" step="1" value="0" orient="vertical" oninput="updateEqBand(4, this.value)">
+          <span class="eq-gain-label" id="eqLabel4">0 dB</span>
+          <span class="eq-freq-label">14 kHz</span>
+        </div>
+      </div>
+
+      <div class="form-label" style="margin-top: 10px;">Presets de Áudio:</div>
+      <div class="eq-presets-row">
+        <button class="filter-chip" onclick="applyEqPreset('flat')">Flat (Padrão)</button>
+        <button class="filter-chip" onclick="applyEqPreset('bass')">Bass Boost</button>
+        <button class="filter-chip" onclick="applyEqPreset('vocal')">Vocal Boost</button>
+        <button class="filter-chip" onclick="applyEqPreset('electronic')">Eletrônica</button>
+        <button class="filter-chip" onclick="applyEqPreset('acoustic')">Acústico</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal('modalEqualizer')">Pronto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Criar Playlist -->
+  <div class="modal-overlay" id="modalCreatePlaylist">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalCreatePlaylist')">×</button>
+      <h3 class="modal-title">Criar Nova Playlist</h3>
+      <div class="form-group">
+        <label class="form-label">Nome da Playlist</label>
+        <input type="text" id="plInputName" class="form-input" placeholder="Ex: Melhores de 2026, Código Noturno...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descrição (opcional)</label>
+        <textarea id="plInputDesc" class="form-textarea" placeholder="Descreva a vibe da sua playlist..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Visibilidade</label>
+        <select id="plInputVisibility" class="form-input">
+          <option value="public">Pública (visível no perfil)</option>
+          <option value="private">Privada (apenas para você)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalCreatePlaylist')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveNewPlaylist()">Criar Playlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Adicionar Música à Playlist -->
+  <div class="modal-overlay" id="modalAddToPlaylist">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalAddToPlaylist')">×</button>
+      <h3 class="modal-title">Adicionar à Playlist</h3>
+      <div id="addToPlaylistList" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; margin-bottom: 16px;"></div>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('modalAddToPlaylist'); openCreatePlaylistModal();">+ Criar Outra Playlist</button>
+    </div>
+  </div>
+
+  <!-- Modal: Autenticação / Contas -->
+  <div class="modal-overlay" id="modalAuth">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalAuth')">×</button>
+      <h3 class="modal-title" id="authModalTitle">Entrar na Sua Conta</h3>
+      <div id="authFormError" style="display:none; font-size:12px; color:#ff5c5c; background:rgba(255,92,92,0.12); border:1px solid rgba(255,92,92,0.35); border-radius:6px; padding:8px 10px; margin-bottom:10px;"></div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input type="email" id="authEmail" class="form-input" placeholder="voce@exemplo.com" autocomplete="email">
+        <div id="authEmailFeedback" style="font-size:12px; margin-top:4px; min-height:16px;"></div>
+      </div>
+      <div class="form-group" id="authDisplayNameGroup">
+        <label class="form-label">Nome de Exibição</label>
+        <input type="text" id="authDisplayName" class="form-input" placeholder="Seu Nome Completo">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" id="authPassword" class="form-input" placeholder="••••••••">
+        <div id="authPasswordFeedback" style="font-size:12px; margin-top:4px; min-height:16px;"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="authSwitchModeBtn" onclick="toggleAuthMode()">Não tem conta? Cadastre-se</button>
+        <button class="btn btn-primary" id="authSubmitBtn" onclick="submitAuth()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Editar Perfil -->
+  <div class="modal-overlay" id="modalEditProfile">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalEditProfile')">×</button>
+      <h3 class="modal-title">Editar Perfil</h3>
+      <div id="editProfileError" style="display:none; font-size:12px; color:#ff5c5c; margin-bottom:8px;"></div>
+      <div class="form-group">
+        <label class="form-label">Nome de Exibição</label>
+        <input type="text" id="editProfileName" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bio do Ouvinte</label>
+        <textarea id="editProfileBio" class="form-textarea"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Foto de Perfil</label>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img id="editProfileAvatarPreview" src="assets/avatar-default.svg" alt="Avatar" style="width:72px;height:72px;border-radius:50%;object-fit:cover;">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <input type="file" id="editProfileAvatarInput" accept="image/png,image/jpeg,image/webp" style="display:none;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="btnChooseAvatar">Escolher foto</button>
+              <button type="button" class="btn btn-secondary" id="btnRemoveAvatar" onclick="removeProfileAvatar()">Remover foto</button>
+            </div>
+            <div id="editProfileAvatarStatus" style="font-size:11px; color:var(--sp-subtext);">PNG, JPEG ou WebP até 2 MB</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalEditProfile')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveProfileEdit()">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Alterar Senha -->
+  <div class="modal-overlay" id="modalChangePassword">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalChangePassword')">×</button>
+      <h3 class="modal-title">Alterar Senha</h3>
+      <div id="pwdFormError" style="display:none; font-size:12px; color:#ff5c5c; background:rgba(255,92,92,0.12); border:1px solid rgba(255,92,92,0.35); border-radius:6px; padding:8px 10px; margin-bottom:10px;"></div>
+      <div class="form-group">
+        <label class="form-label">Senha Atual</label>
+        <input type="password" id="pwdCurrentInput" class="form-input" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nova Senha</label>
+        <input type="password" id="pwdNewInput" class="form-input" placeholder="Mínimo 8 caracteres, letra e número">
+        <div id="pwdFeedback" style="font-size:12px; margin-top:4px; min-height:16px;"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirmar Nova Senha</label>
+        <input type="password" id="pwdNewConfirmInput" class="form-input" placeholder="Repita a nova senha">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalChangePassword')">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitPasswordChange()">Atualizar Senha</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Excluir Conta -->
+  <div class="modal-overlay" id="modalDeleteAccount">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalDeleteAccount')">×</button>
+      <h3 class="modal-title" style="color:#ff6b6b;">Excluir Conta Permanentemente</h3>
+      <p style="font-size:12px; color:var(--sp-subtext); margin-bottom:12px; line-height:1.5;">Esta ação remove sua conta, foto de perfil e dados sincronizados no SonoraDB e não pode ser desfeita.</p>
+      <div id="deleteAccountError" style="display:none; font-size:12px; color:#ff5c5c; background:rgba(255,92,92,0.12); border:1px solid rgba(255,92,92,0.35); border-radius:6px; padding:8px 10px; margin-bottom:10px;"></div>
+      <div class="form-group">
+        <label class="form-label">Confirme sua senha</label>
+        <input type="password" id="deleteAccountPasswordInput" class="form-input" placeholder="••••••••">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalDeleteAccount')">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitDeleteAccount()" style="background:#d93838; color:#fff;">Excluir Conta</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="js/app.js"></script>
+  <script src="js/audio-fx.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/artists.js"></script>
+  <script src="js/accounts.js"></script>
+  <script src="js/db-sync.js"></script>
+  <script src="js/features.js"></script>
+  <script src="obsidian-bridge.js"></script>
+</body>
+</html>
